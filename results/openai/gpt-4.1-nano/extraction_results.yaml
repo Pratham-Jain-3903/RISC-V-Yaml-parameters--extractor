@@ -1,0 +1,199 @@
+lmm_meta:
+  model: gpt-4.1-nano
+  version: latest
+  context_length: 8192
+results:
+- name: cache_block_size
+  source_excerpt: The capacity and organization of a cache and the size of a cache
+    block are both implementation-specific
+  spec_section: 19.3.1
+  description: Size of a cache block, implementation-specific, representing contiguous
+    memory range.
+  type: integer
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+  notes: Implementation-defined parameter for cache block size, no explicit bounds
+    provided.
+  cue_words:
+  - implementation-specific
+  confidence: 0.75
+  rationale: The text explicitly states that the cache block size is implementation-specific,
+    with no bounds or default values specified.
+- name: cache_capacity
+  source_excerpt: The capacity and organization of a cache ... are both implementation-specific
+  spec_section: 19.3.1
+  description: Cache capacity, implementation-specific, representing total size of
+    cache.
+  type: integer
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+  notes: Implementation-defined total cache size, no explicit bounds provided.
+  cue_words:
+  - implementation-specific
+  confidence: 0.75
+  rationale: Explicitly described as implementation-specific with no explicit size
+    bounds.
+- name: cache_organization
+  source_excerpt: The capacity and organization of a cache ...
+  spec_section: 19.3.1
+  description: Cache organization, implementation-specific, including structure and
+    layout.
+  type: string
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+  notes: Implementation-defined cache organization details.
+  cue_words:
+  - implementation-specific
+  confidence: 0.75
+  rationale: Described as implementation-specific, with no details given, hence a
+    general string with unknown specifics.
+- name: cache_block_range_type
+  source_excerpt: each of which represents a contiguous, naturally aligned power-of-two
+    (or NAPOT) range
+  spec_section: 19.3.1
+  description: Range representation type for cache blocks, either power-of-two or
+    NAPOT.
+  type: enum
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum:
+    - power-of-two
+    - NAPOT
+  notes: Enumeration specifying the range representation method.
+  cue_words:
+  - power-of-two
+  - NAPOT
+  confidence: 1.0
+  rationale: Explicitly states the range types as 'power-of-two' or 'NAPOT', indicating
+    an enum parameter.
+- name: csr_address_space_bits
+  source_excerpt: The standard RISC-V ISA sets aside a 12-bit encoding space (csr[11:0])
+    for up to 4,096 CSRs.
+  spec_section: null
+  description: Number of bits in the CSR address space, defining the total addressable
+    CSR range.
+  type: integer
+  default: 12
+  constraints:
+    min: 1
+    max: 32
+  enum: null
+  pattern: null
+  notes: Explicitly specified as 12 bits in the snippet.
+  cue_words:
+  - sets aside
+  - 12-bit encoding space
+  confidence: 1.0
+  rationale: The snippet explicitly states a 12-bit encoding space for CSRs, defining
+    the address width.
+- name: csr_count
+  source_excerpt: The standard RISC-V ISA sets aside a 12-bit encoding space (csr[11:0])
+    for up to 4,096 CSRs.
+  spec_section: null
+  description: Maximum number of CSRs supported based on address space size.
+  type: integer
+  default: 4096
+  constraints:
+    min: 1
+    max: 4096
+  enum: null
+  pattern: null
+  notes: Derived from the address space size; explicitly mentions 4096 CSRs.
+  cue_words:
+  - sets aside
+  - 12-bit encoding space
+  confidence: 1.0
+  rationale: Explicitly derived from the 12-bit address space, which can encode up
+    to 4096 CSRs.
+- name: csr_address_encoding_bits
+  source_excerpt: The upper 4 bits of the CSR address (csr[11:8]) are used to encode
+    accessibility according to privilege level.
+  spec_section: null
+  description: Number of bits used to encode privilege-level accessibility in CSR
+    address.
+  type: integer
+  default: 4
+  constraints:
+    min: 1
+    max: 4
+  enum: null
+  pattern: null
+  notes: Explicitly states upper 4 bits (csr[11:8]) used for privilege encoding.
+  cue_words:
+  - upper 4 bits
+  - encode
+  confidence: 1.0
+  rationale: The snippet explicitly states that bits 11-8 (4 bits) are used for this
+    purpose.
+- name: csr_read_accessibility_encoding
+  source_excerpt: The top two bits (csr[11:10]) indicate whether the register is read/write
+    (00,01, or 10) or read-only (11).
+  spec_section: null
+  description: Encoding of read/write accessibility via the top two bits of CSR address.
+  type: enum
+  default: null
+  constraints:
+    min: null
+    max: null
+  enum:
+  - read/write
+  - read-only
+  pattern: null
+  notes: Explicitly states bits 11 and 10 encode access rights.
+  cue_words:
+  - top two bits
+  - indicate
+  confidence: 1.0
+  rationale: The description specifies bits 11 and 10 as the access indicator with
+    explicit values for read/write and read-only.
+- name: csr_access_level_encoding
+  source_excerpt: The next two bits (csr[9:8]) encode the lowest privilege level that
+    can access the CSR.
+  spec_section: null
+  description: Encoding of privilege level required to access the CSR via bits 9 and
+    8.
+  type: enum
+  default: null
+  constraints:
+    min: null
+    max: null
+  enum: null
+  pattern: null
+  notes: Explicitly states bits 9 and 8 encode the privilege level.
+  cue_words:
+  - next two bits
+  - encode
+  confidence: 1.0
+  rationale: The snippet explicitly states bits 9 and 8 encode the privilege level.
+- name: csr_privilege_levels
+  source_excerpt: The bits (csr[9:8]) encode the lowest privilege level that can access
+    the CSR.
+  spec_section: null
+  description: Privilege levels permitted for CSR access, as encoded in bits 9 and
+    8.
+  type: list
+  default: null
+  constraints:
+    min: null
+    max: null
+  enum: null
+  pattern: null
+  notes: Encoding of privilege levels; actual privilege levels not explicitly enumerated
+    here.
+  cue_words:
+  - encode
+  - privilege level
+  confidence: 0.8
+  rationale: While explicitly states encoding, the specific privilege levels (e.g.,
+    user, supervisor) are not detailed, leading to slightly lower confidence.

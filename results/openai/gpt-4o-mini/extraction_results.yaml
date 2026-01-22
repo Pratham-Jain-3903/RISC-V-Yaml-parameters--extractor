@@ -1,0 +1,135 @@
+lmm_meta:
+  model: gpt-4o-mini
+  version: latest
+  context_length: 128000
+results:
+- name: cache_block_size
+  source_excerpt: the size of a cache block shall be uniform throughout the system.
+  spec_section: 19.3.1
+  description: The size of a cache block must be consistent across the entire system.
+  type: integer
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: null
+  cue_words:
+  - shall
+  confidence: 0.95
+  rationale: The statement uses 'shall' indicating a normative requirement for uniformity
+    in cache block size.
+- name: cache_block_capacity
+  source_excerpt: The capacity and organization of a cache... are both implementation-specific.
+  spec_section: 19.3.1
+  description: The capacity of a cache is determined by the specific implementation.
+  type: unknown
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: null
+  cue_words:
+  - implementation-specific
+  confidence: 0.85
+  rationale: The phrase 'implementation-specific' suggests variability in the cache
+    capacity based on the implementation, without explicit bounds.
+- name: cache_block_organization
+  source_excerpt: The capacity and organization of a cache... are both implementation-specific.
+  spec_section: 19.3.1
+  description: The organization of a cache is determined by the specific implementation.
+  type: unknown
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: null
+  cue_words:
+  - implementation-specific
+  confidence: 0.85
+  rationale: The phrase 'implementation-specific' indicates variability in cache organization
+    based on the implementation, without explicit bounds.
+- name: csr_addressing_convention
+  source_excerpt: The standard RISC-V ISA sets aside a 12-bit encoding space (csr[11:0])
+    for up to 4,096 CSRs.
+  spec_section: null
+  description: Defines a 12-bit encoding space for CSRs, allowing up to 4,096 registers.
+  type: integer
+  default: null
+  constraints:
+    min: 0
+    max: 4095
+    enum: null
+    pattern: null
+  notes: null
+  cue_words: []
+  confidence: 0.85
+  rationale: The number of CSRs is explicitly defined by the 12-bit encoding, allowing
+    for a maximum of 4096 registers.
+- name: csr_accessibility_encoding
+  source_excerpt: By convention, the upper 4 bits of the CSR address (csr[11:8]) are
+    used to encode the read and write accessibility of the CSRs according to privilege
+    level.
+  spec_section: null
+  description: Upper 4 bits of CSR address encode read/write accessibility based on
+    privilege level.
+  type: unknown
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum:
+    - 0
+    - 1
+    - 10
+    - 11
+    pattern: null
+  notes: null
+  cue_words: []
+  confidence: 0.75
+  rationale: The encoding scheme is described but lacks explicit bounds or values.
+- name: csr_privilege_level_encoding
+  source_excerpt: The next two bits (csr[9:8]) encode the lowest privilege level that
+    can access the CSR.
+  spec_section: null
+  description: Lowest privilege level that can access the CSR is encoded in csr[9:8].
+  type: unknown
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+  notes: null
+  cue_words: []
+  confidence: 0.65
+  rationale: The encoding of privilege level is stated, but specific levels are not
+    defined or constrained.
+- name: cache_block_size_uniform
+  source_excerpt: the cache block size shall be uniform throughout the system.
+  spec_section: 19.4.2
+  description: Specifies that the cache block size must be the same across the system.
+  type: boolean
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    linked_from_sections:
+    - from_section: 19.3.1
+      constraint: In the initial set of CMO extensions, the size of a cache block
+        shall be uniform throughout the system.
+      normative_strength: mandatory
+    notes: 'Additional mandatory constraints from sections: 19.3.1'
+  notes: Restricted by cache_block_size_uniform
+  cue_words:
+  - shall
+  confidence: 0.95
+  rationale: The use of 'shall' indicates a normative requirement with a clear restriction
+    on implementation.

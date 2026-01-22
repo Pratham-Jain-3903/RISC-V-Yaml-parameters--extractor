@@ -1,0 +1,199 @@
+lmm_meta:
+  model: models/gemini-3-pro-preview
+  version: latest
+  context_length: 1048576
+results:
+- name: cache_capacity
+  source_excerpt: The capacity and organization of a cache ... are both implementation-specific
+  spec_section: 19.3.1
+  description: The total storage capacity of a specific cache instance.
+  type: integer
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: Value is implementation-specific.
+  cue_words:
+  - implementation-specific
+  confidence: 0.9
+  rationale: Explicitly declared as implementation-specific in the specification.
+- name: cache_organization
+  source_excerpt: The capacity and organization of a cache ... are both implementation-specific
+  spec_section: 19.3.1
+  description: The structural arrangement of a cache, typically implying associativity
+    and set configuration.
+  type: unknown
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: Details are implementation-specific.
+  cue_words:
+  - implementation-specific
+  confidence: 0.9
+  rationale: Explicitly declared as implementation-specific in the specification.
+- name: cache_block_size
+  source_excerpt: '...and the size of a cache block are both implementation-specific'
+  spec_section: 19.3.1
+  description: The size of the contiguous memory range represented by a single cache
+    block.
+  type: integer
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: power-of-two
+    notes: Must be a naturally aligned power-of-two (NAPOT) range per definition.
+      Restricted by cmo_cache_block_size_uniformity if CMO extensions are present.
+  cue_words:
+  - implementation-specific
+  - naturally aligned power-of-two
+  confidence: 0.9
+  rationale: Explicitly declared as implementation-specific, with a NAPOT definition
+    constraint.
+- name: cache_discovery_mechanism_present
+  source_excerpt: '...the execution environment provides software a means to discover
+    information about the caches and cache blocks in a system.'
+  spec_section: 19.3.1
+  description: Indicates the presence of a facility for software to query cache hierarchy
+    and block parameters.
+  type: boolean
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: null
+  cue_words:
+  - provides software a means
+  confidence: 0.75
+  rationale: Inferred from the guarantee that the execution environment provides this
+    capability.
+- name: cmo_cache_block_size_uniformity
+  source_excerpt: In the initial set of CMO extensions, the size of a cache block
+    shall be uniform throughout the system.
+  spec_section: 19.3.1
+  description: Requirement that cache block sizes be identical across the entire system
+    when initial CMO extensions are implemented.
+  type: boolean
+  default: null
+  constraints:
+    min: null
+    max: null
+    enum:
+    - true
+    pattern: null
+    notes: Applies specifically to the initial set of CMO extensions.
+  cue_words:
+  - shall
+  - uniform
+  confidence: 0.98
+  rationale: Normative requirement using 'shall' restricting the variability of cache_block_size.
+- name: csr_address_width
+  source_excerpt: The standard RISC-V ISA sets aside a 12-bit encoding space (csr[11:0])
+  spec_section: null
+  description: The fixed bit-width of the address space reserved for Control and Status
+    Registers (CSRs).
+  type: integer
+  default: 12
+  constraints:
+    min: 12
+    max: 12
+  confidence: 0.95
+  rationale: Explicit normative definition of the architectural structure ("sets aside").
+- name: csr_max_count
+  source_excerpt: sets aside a 12-bit encoding space (csr[11:0]) for up to 4,096 CSRs.
+  spec_section: null
+  description: The maximum number of Control and Status Registers (CSRs) supported
+    by the architecture's encoding space.
+  type: integer
+  constraints:
+    max: 4096
+    notes: Derived from the 12-bit csr_address_width.
+  confidence: 0.95
+  rationale: Explicit boundary defined by the text ("up to 4,096").
+- name: csr_address_convention_adherence
+  source_excerpt: By convention, the upper 4 bits of the CSR address (csr[11:8]) are
+    used to encode the read and write accessibility... according to privilege level
+  spec_section: null
+  description: Indicates whether the implementation adheres to the standard convention
+    of encoding access permissions in the upper 4 bits of CSR addresses.
+  type: boolean
+  cue_words:
+  - convention
+  confidence: 0.85
+  rationale: Text describes this structure "By convention", implying it is the standard
+    guarantee but potentially distinct from non-conforming extensions.
+- name: csr_read_only_encoding_val
+  source_excerpt: The top two bits (csr[11:10]) indicate whether the register is...
+    read-only (11).
+  spec_section: null
+  description: The value encoded in the top two bits of a CSR address (bits 11:10)
+    that designates the register as read-only.
+  type: integer
+  default: 3
+  constraints:
+    enum:
+    - 3
+    notes: Binary value 11.
+  confidence: 0.95
+  rationale: Specific structural definition defining the semantics of the address
+    bits.
+- name: csr_rw_encoding_vals
+  source_excerpt: The top two bits (csr[11:10]) indicate whether the register is read/write
+    (00,01, or 10)
+  spec_section: null
+  description: The values encoded in the top two bits of a CSR address (bits 11:10)
+    that designate the register as read/write.
+  type: list
+  default:
+  - 0
+  - 1
+  - 2
+  constraints:
+    notes: Binary values 00, 01, 10.
+  confidence: 0.95
+  rationale: Specific structural definition defining the semantics of the address
+    bits.
+- name: csr_privilege_encoding_bit_range
+  source_excerpt: The next two bits (csr[9:8]) encode the lowest privilege level that
+    can access the CSR.
+  spec_section: null
+  description: The bit range within the CSR address used to encode the minimum privilege
+    level required for access.
+  type: string
+  default: '9:8'
+  confidence: 0.95
+  rationale: Normative description of the bit-field layout for privilege checks.
+- name: cmo_cache_block_size_uniformity_req
+  source_excerpt: Under the CMO extensions, the cache block size shall be uniform
+    throughout the system.
+  spec_section: 19.4.2
+  description: Normative requirement mandating that all caches in a system implementing
+    CMO extensions must have the same cache block size.
+  type: boolean
+  default: true
+  constraints:
+    min: null
+    max: null
+    enum: null
+    pattern: null
+    notes: 'System-wide invariant. Restricts the implementation choice of heterogeneous
+      cache line sizes. Additional mandatory constraints from sections: 19.3.1'
+    linked_from_sections:
+    - from_section: 19.3.1
+      constraint: In the initial set of CMO extensions, the size of a cache block
+        shall be uniform throughout the system.
+      normative_strength: mandatory
+  cue_words:
+  - shall
+  - uniform
+  confidence: 0.98
+  rationale: The text explicitly uses the normative 'shall' to enforce a topological
+    constraint (uniformity) on the system when CMO is present.

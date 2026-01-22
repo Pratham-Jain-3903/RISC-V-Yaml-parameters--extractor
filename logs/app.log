@@ -1,0 +1,1139 @@
+2026-01-23 00:19:27,885 - INFO - 
+============================================================
+2026-01-23 00:19:27,885 - INFO - RISC-V LLM Parameter Extractor
+2026-01-23 00:19:27,886 - INFO - With Cross-Section Resolution & Spec Delta Generation
+2026-01-23 00:19:27,886 - INFO - ============================================================
+
+2026-01-23 00:19:27,886 - INFO - ============================================================
+2026-01-23 00:19:27,886 - INFO - DEMO: Cross-Section Reference Resolution
+2026-01-23 00:19:27,887 - INFO - ============================================================
+2026-01-23 00:19:27,890 - INFO - 
+Indexed 3 sections:
+2026-01-23 00:19:27,890 - INFO -   - Section 19.3.1
+2026-01-23 00:19:27,890 - INFO -   - Section 2.1
+2026-01-23 00:19:27,891 - INFO -   - Section 19.4.2
+2026-01-23 00:19:27,891 - INFO -     References: 19.3.1
+2026-01-23 00:19:27,891 - INFO - 
+--- Resolving references from Section 19.4.2 ---
+2026-01-23 00:19:27,892 - INFO -   Found: Section 19.3.1
+2026-01-23 00:19:27,892 - INFO -   Text preview: Caches organize copies of data into cache blocks, each of which represents a contiguous, naturally a...
+2026-01-23 00:19:27,892 - INFO - 
+  Constraints extracted from 19.4.2:
+2026-01-23 00:19:27,893 - INFO -     - [mandatory] Under the CMO extensions, the cache block size shall be uniform throughout the s...
+2026-01-23 00:19:27,893 - INFO - 
+2026-01-23 00:19:27,893 - INFO - ============================================================
+2026-01-23 00:19:27,893 - INFO - DEMO: Spec Delta Generation
+2026-01-23 00:19:27,894 - INFO - ============================================================
+2026-01-23 00:19:27,894 - INFO - 
+Delta from Privileged-1.12 to Privileged-1.13:
+2026-01-23 00:19:27,895 - INFO -   Total changes: 3
+2026-01-23 00:19:27,895 - INFO -   Summary: {'added': 1, 'type_changed': 1, 'description_changed': 1}
+2026-01-23 00:19:27,895 - INFO - 
+  Changes:
+2026-01-23 00:19:27,895 - INFO -     - cache_block_size_uniform: added
+2026-01-23 00:19:27,896 - INFO -       Details: {'description': 'Under CMO extensions, cache block size shall be uniform throughout the system.'}
+2026-01-23 00:19:27,896 - INFO -     - cache_block_size: type_changed
+2026-01-23 00:19:27,896 - INFO -       Details: {'from_type': 'unknown', 'to_type': 'integer'}
+2026-01-23 00:19:27,896 - INFO -     - cache_block_size: description_changed
+2026-01-23 00:19:27,897 - INFO -       Details: {'similarity': 0.75}
+2026-01-23 00:19:27,897 - INFO - 
+  Compliance Impact:
+2026-01-23 00:19:27,897 - INFO -     Has breaking changes: False
+2026-01-23 00:19:27,897 - INFO -     Added freedoms: 1
+2026-01-23 00:19:27,898 - INFO -     Removed freedoms: 0
+2026-01-23 00:19:27,898 - INFO - 
+  Delta YAML output:
+2026-01-23 00:19:27,902 - INFO - spec_delta:
+  version_from: Privileged-1.12
+  version_to: Privileged-1.13
+  summary:
+    added: 1
+    type_changed: 1
+    description_changed: 1
+  total_changes: 3
+  changes:
+  - parameter: cache_block_size_uniform
+    change_type: added
+    spec_section: 19.4.2
+    old_value: null
+    new_value:
+      name: cache_block_size_uniform
+      spec_section: 19.4.2
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+      type: boolean
+      default: true
+      confidence: 0.95
+      constraints: {}
+      cue_words:
+      - shall
+    details:
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+  - parameter: cache_block_size
+    change_type: type_changed
+    spec_section: 19.3.1
+    old_value: unknown
+    new_value: integer
+    details:
+      from_type: unknown
+      to_type: integer
+  - parameter: cache_block_size
+    change_type: description_changed
+    spec_section: 19.3.1
+    old_value: Size of a cache block is implementation-specific.
+    new_value: Size of a cache block is implementation-specific, but shall be uniform
+      under CMO.
+    details:
+      similarity: 0.75
+
+2026-01-23 00:19:27,902 - INFO - ============================================================
+2026-01-23 00:19:27,902 - INFO - DEMO: Compliance Checking
+2026-01-23 00:19:27,903 - INFO - ============================================================
+2026-01-23 00:19:27,903 - INFO - 
+--- Checking compliant core ---
+2026-01-23 00:19:27,903 - INFO -   Overall compliant: True
+2026-01-23 00:19:27,904 - INFO -   Parameters checked: 2
+2026-01-23 00:19:27,904 - INFO - 
+--- Checking non-compliant core ---
+2026-01-23 00:19:27,905 - INFO -   Overall compliant: False
+2026-01-23 00:19:27,905 - INFO -   Violations: 2
+2026-01-23 00:19:27,905 - INFO -     cache_block_size:
+2026-01-23 00:19:27,905 - INFO -       - Value 8 is below minimum 16
+2026-01-23 00:19:27,905 - INFO -     csr_encoding_bits:
+2026-01-23 00:19:27,906 - INFO -       - Value 16 exceeds maximum 12
+2026-01-23 00:19:27,906 - INFO -       - Value 16 not in allowed values: [12]
+2026-01-23 00:19:27,906 - INFO - 
+2026-01-23 00:19:27,906 - INFO - ============================================================
+2026-01-23 00:19:27,907 - INFO - Full Usage Example (requires OPENAI_API_KEY)
+2026-01-23 00:19:27,907 - INFO - ============================================================
+2026-01-23 00:19:27,907 - INFO - 
+    # Initialize LLM config
+    llm = LLMConfig(
+        name="gpt-4",
+        provider="openai",
+        version="latest",
+        context_length=8192
+    )
+    
+    # Create extractor
+    extractor = RISCVExtractor(llm)
+    
+    # Run full analysis
+    results = extractor.run_full_analysis()
+    
+    # Export results
+    extractor.export_results("output/parameters.yaml", format="yaml")
+    
+    # Check compliance
+    core_params = {
+        'cache_block_size': 64,
+        'cache_block_size_uniform': True
+    }
+    compliance = extractor.check_compliance(core_params)
+        print(compliance)
+    
+2026-01-23 00:20:09,257 - INFO - 
+============================================================
+2026-01-23 00:20:09,257 - INFO - RISC-V LLM Parameter Extractor
+2026-01-23 00:20:09,257 - INFO - With Cross-Section Resolution & Spec Delta Generation
+2026-01-23 00:20:09,257 - INFO - ============================================================
+
+2026-01-23 00:20:09,257 - INFO - ============================================================
+2026-01-23 00:20:09,258 - INFO - DEMO: Cross-Section Reference Resolution
+2026-01-23 00:20:09,258 - INFO - ============================================================
+2026-01-23 00:20:09,260 - INFO - 
+Indexed 3 sections:
+2026-01-23 00:20:09,260 - INFO -   - Section 19.3.1
+2026-01-23 00:20:09,260 - INFO -   - Section 2.1
+2026-01-23 00:20:09,260 - INFO -   - Section 19.4.2
+2026-01-23 00:20:09,260 - INFO -     References: 19.3.1
+2026-01-23 00:20:09,260 - INFO - 
+--- Resolving references from Section 19.4.2 ---
+2026-01-23 00:20:09,261 - INFO -   Found: Section 19.3.1
+2026-01-23 00:20:09,261 - INFO -   Text preview: Caches organize copies of data into cache blocks, each of which represents a contiguous, naturally a...
+2026-01-23 00:20:09,261 - INFO - 
+  Constraints extracted from 19.4.2:
+2026-01-23 00:20:09,261 - INFO -     - [mandatory] Under the CMO extensions, the cache block size shall be uniform throughout the s...
+2026-01-23 00:20:09,261 - INFO - 
+2026-01-23 00:20:09,262 - INFO - ============================================================
+2026-01-23 00:20:09,262 - INFO - DEMO: Spec Delta Generation
+2026-01-23 00:20:09,262 - INFO - ============================================================
+2026-01-23 00:20:09,262 - INFO - 
+Delta from Privileged-1.12 to Privileged-1.13:
+2026-01-23 00:20:09,262 - INFO -   Total changes: 3
+2026-01-23 00:20:09,263 - INFO -   Summary: {'added': 1, 'type_changed': 1, 'description_changed': 1}
+2026-01-23 00:20:09,263 - INFO - 
+  Changes:
+2026-01-23 00:20:09,263 - INFO -     - cache_block_size_uniform: added
+2026-01-23 00:20:09,263 - INFO -       Details: {'description': 'Under CMO extensions, cache block size shall be uniform throughout the system.'}
+2026-01-23 00:20:09,263 - INFO -     - cache_block_size: type_changed
+2026-01-23 00:20:09,263 - INFO -       Details: {'from_type': 'unknown', 'to_type': 'integer'}
+2026-01-23 00:20:09,264 - INFO -     - cache_block_size: description_changed
+2026-01-23 00:20:09,264 - INFO -       Details: {'similarity': 0.75}
+2026-01-23 00:20:09,264 - INFO - 
+  Compliance Impact:
+2026-01-23 00:20:09,264 - INFO -     Has breaking changes: False
+2026-01-23 00:20:09,264 - INFO -     Added freedoms: 1
+2026-01-23 00:20:09,265 - INFO -     Removed freedoms: 0
+2026-01-23 00:20:09,265 - INFO - 
+  Delta YAML output:
+2026-01-23 00:20:09,267 - INFO - spec_delta:
+  version_from: Privileged-1.12
+  version_to: Privileged-1.13
+  summary:
+    added: 1
+    type_changed: 1
+    description_changed: 1
+  total_changes: 3
+  changes:
+  - parameter: cache_block_size_uniform
+    change_type: added
+    spec_section: 19.4.2
+    old_value: null
+    new_value:
+      name: cache_block_size_uniform
+      spec_section: 19.4.2
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+      type: boolean
+      default: true
+      confidence: 0.95
+      constraints: {}
+      cue_words:
+      - shall
+    details:
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+  - parameter: cache_block_size
+    change_type: type_changed
+    spec_section: 19.3.1
+    old_value: unknown
+    new_value: integer
+    details:
+      from_type: unknown
+      to_type: integer
+  - parameter: cache_block_size
+    change_type: description_changed
+    spec_section: 19.3.1
+    old_value: Size of a cache block is implementation-specific.
+    new_value: Size of a cache block is implementation-specific, but shall be uniform
+      under CMO.
+    details:
+      similarity: 0.75
+
+2026-01-23 00:20:09,267 - INFO - ============================================================
+2026-01-23 00:20:09,267 - INFO - DEMO: Compliance Checking
+2026-01-23 00:20:09,267 - INFO - ============================================================
+2026-01-23 00:20:09,268 - INFO - 
+--- Checking compliant core ---
+2026-01-23 00:20:09,268 - INFO -   Overall compliant: True
+2026-01-23 00:20:09,268 - INFO -   Parameters checked: 2
+2026-01-23 00:20:09,268 - INFO - 
+--- Checking non-compliant core ---
+2026-01-23 00:20:09,268 - INFO -   Overall compliant: False
+2026-01-23 00:20:09,269 - INFO -   Violations: 2
+2026-01-23 00:20:09,269 - INFO -     cache_block_size:
+2026-01-23 00:20:09,269 - INFO -       - Value 8 is below minimum 16
+2026-01-23 00:20:09,269 - INFO -     csr_encoding_bits:
+2026-01-23 00:20:09,269 - INFO -       - Value 16 exceeds maximum 12
+2026-01-23 00:20:09,269 - INFO -       - Value 16 not in allowed values: [12]
+2026-01-23 00:20:09,270 - INFO - 
+2026-01-23 00:20:09,270 - INFO - ============================================================
+2026-01-23 00:20:09,270 - INFO - Full Usage Example (requires OPENAI_API_KEY)
+2026-01-23 00:20:09,270 - INFO - ============================================================
+2026-01-23 00:20:09,270 - INFO - 
+    # Initialize LLM config
+    llm = LLMConfig(
+        name="gpt-4",
+        provider="openai",
+        version="latest",
+        context_length=8192
+    )
+    
+    # Create extractor
+    extractor = RISCVExtractor(llm)
+    
+    # Run full analysis
+    results = extractor.run_full_analysis()
+    
+    # Export results
+    extractor.export_results("output/parameters.yaml", format="yaml")
+    
+    # Check compliance
+    core_params = {
+        'cache_block_size': 64,
+        'cache_block_size_uniform': True
+    }
+    compliance = extractor.check_compliance(core_params)
+        print(compliance)
+    
+2026-01-23 00:29:49,110 - INFO - 
+============================================================
+2026-01-23 00:29:49,111 - INFO - RISC-V LLM Parameter Extractor
+2026-01-23 00:29:49,111 - INFO - With Cross-Section Resolution & Spec Delta Generation
+2026-01-23 00:29:49,112 - INFO - ============================================================
+
+2026-01-23 00:29:49,112 - INFO - ============================================================
+2026-01-23 00:29:49,112 - INFO - DEMO: Cross-Section Reference Resolution
+2026-01-23 00:29:49,112 - INFO - ============================================================
+2026-01-23 00:29:49,114 - INFO - 
+Indexed 3 sections:
+2026-01-23 00:29:49,115 - INFO -   - Section 19.3.1
+2026-01-23 00:29:49,115 - INFO -   - Section 2.1
+2026-01-23 00:29:49,115 - INFO -   - Section 19.4.2
+2026-01-23 00:29:49,116 - INFO -     References: 19.3.1
+2026-01-23 00:29:49,116 - INFO - 
+--- Resolving references from Section 19.4.2 ---
+2026-01-23 00:29:49,116 - INFO -   Found: Section 19.3.1
+2026-01-23 00:29:49,116 - INFO -   Text preview: Caches organize copies of data into cache blocks, each of which represents a contiguous, naturally a...
+2026-01-23 00:29:49,117 - INFO - 
+  Constraints extracted from 19.4.2:
+2026-01-23 00:29:49,117 - INFO -     - [mandatory] Under the CMO extensions, the cache block size shall be uniform throughout the s...
+2026-01-23 00:29:49,117 - INFO - 
+2026-01-23 00:29:49,118 - INFO - ============================================================
+2026-01-23 00:29:49,118 - INFO - DEMO: Spec Delta Generation
+2026-01-23 00:29:49,118 - INFO - ============================================================
+2026-01-23 00:29:49,119 - INFO - 
+Delta from Privileged-1.12 to Privileged-1.13:
+2026-01-23 00:29:49,119 - INFO -   Total changes: 3
+2026-01-23 00:29:49,119 - INFO -   Summary: {'added': 1, 'type_changed': 1, 'description_changed': 1}
+2026-01-23 00:29:49,119 - INFO - 
+  Changes:
+2026-01-23 00:29:49,119 - INFO -     - cache_block_size_uniform: added
+2026-01-23 00:29:49,120 - INFO -       Details: {'description': 'Under CMO extensions, cache block size shall be uniform throughout the system.'}
+2026-01-23 00:29:49,120 - INFO -     - cache_block_size: type_changed
+2026-01-23 00:29:49,120 - INFO -       Details: {'from_type': 'unknown', 'to_type': 'integer'}
+2026-01-23 00:29:49,120 - INFO -     - cache_block_size: description_changed
+2026-01-23 00:29:49,121 - INFO -       Details: {'similarity': 0.75}
+2026-01-23 00:29:49,121 - INFO - 
+  Compliance Impact:
+2026-01-23 00:29:49,121 - INFO -     Has breaking changes: False
+2026-01-23 00:29:49,121 - INFO -     Added freedoms: 1
+2026-01-23 00:29:49,122 - INFO -     Removed freedoms: 0
+2026-01-23 00:29:49,122 - INFO - 
+  Delta YAML output:
+2026-01-23 00:29:49,124 - INFO - spec_delta:
+  version_from: Privileged-1.12
+  version_to: Privileged-1.13
+  summary:
+    added: 1
+    type_changed: 1
+    description_changed: 1
+  total_changes: 3
+  changes:
+  - parameter: cache_block_size_uniform
+    change_type: added
+    spec_section: 19.4.2
+    old_value: null
+    new_value:
+      name: cache_block_size_uniform
+      spec_section: 19.4.2
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+      type: boolean
+      default: true
+      confidence: 0.95
+      constraints: {}
+      cue_words:
+      - shall
+    details:
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+  - parameter: cache_block_size
+    change_type: type_changed
+    spec_section: 19.3.1
+    old_value: unknown
+    new_value: integer
+    details:
+      from_type: unknown
+      to_type: integer
+  - parameter: cache_block_size
+    change_type: description_changed
+    spec_section: 19.3.1
+    old_value: Size of a cache block is implementation-specific.
+    new_value: Size of a cache block is implementation-specific, but shall be uniform
+      under CMO.
+    details:
+      similarity: 0.75
+
+2026-01-23 00:29:49,125 - INFO - ============================================================
+2026-01-23 00:29:49,125 - INFO - DEMO: Compliance Checking
+2026-01-23 00:29:49,125 - INFO - ============================================================
+2026-01-23 00:29:49,125 - INFO - 
+--- Checking compliant core ---
+2026-01-23 00:29:49,125 - INFO -   Overall compliant: True
+2026-01-23 00:29:49,125 - INFO -   Parameters checked: 2
+2026-01-23 00:29:49,125 - INFO - 
+--- Checking non-compliant core ---
+2026-01-23 00:29:49,126 - INFO -   Overall compliant: False
+2026-01-23 00:29:49,126 - INFO -   Violations: 2
+2026-01-23 00:29:49,126 - INFO -     cache_block_size:
+2026-01-23 00:29:49,126 - INFO -       - Value 8 is below minimum 16
+2026-01-23 00:29:49,126 - INFO -     csr_encoding_bits:
+2026-01-23 00:29:49,126 - INFO -       - Value 16 exceeds maximum 12
+2026-01-23 00:29:49,127 - INFO -       - Value 16 not in allowed values: [12]
+2026-01-23 00:29:49,127 - INFO - 
+2026-01-23 00:29:49,127 - INFO - ============================================================
+2026-01-23 00:29:49,127 - INFO - Full Usage Example (requires OPENAI_API_KEY)
+2026-01-23 00:29:49,127 - INFO - ============================================================
+2026-01-23 00:29:49,127 - INFO - 
+    # Initialize LLM config
+    llm = LLMConfig(
+        name="gpt-4",
+        provider="openai",
+        version="latest",
+        context_length=8192
+    )
+    
+    # Create extractor
+    extractor = RISCVExtractor(llm)
+    
+    # Run full analysis
+    results = extractor.run_full_analysis()
+    
+    # Export results
+    extractor.export_results("output/parameters.yaml", format="yaml")
+    
+    # Check compliance
+    core_params = {
+        'cache_block_size': 64,
+        'cache_block_size_uniform': True
+    }
+    compliance = extractor.check_compliance(core_params)
+        print(compliance)
+    
+2026-01-23 00:29:56,312 - INFO - 
+============================================================
+2026-01-23 00:29:56,313 - INFO - RISC-V LLM Parameter Extractor
+2026-01-23 00:29:56,313 - INFO - With Cross-Section Resolution & Spec Delta Generation
+2026-01-23 00:29:56,313 - INFO - ============================================================
+
+2026-01-23 00:29:56,313 - INFO - ============================================================
+2026-01-23 00:29:56,313 - INFO - DEMO: Cross-Section Reference Resolution
+2026-01-23 00:29:56,313 - INFO - ============================================================
+2026-01-23 00:29:56,315 - INFO - 
+Indexed 3 sections:
+2026-01-23 00:29:56,315 - INFO -   - Section 19.3.1
+2026-01-23 00:29:56,316 - INFO -   - Section 2.1
+2026-01-23 00:29:56,316 - INFO -   - Section 19.4.2
+2026-01-23 00:29:56,316 - INFO -     References: 19.3.1
+2026-01-23 00:29:56,316 - INFO - 
+--- Resolving references from Section 19.4.2 ---
+2026-01-23 00:29:56,316 - INFO -   Found: Section 19.3.1
+2026-01-23 00:29:56,316 - INFO -   Text preview: Caches organize copies of data into cache blocks, each of which represents a contiguous, naturally a...
+2026-01-23 00:29:56,317 - INFO - 
+  Constraints extracted from 19.4.2:
+2026-01-23 00:29:56,317 - INFO -     - [mandatory] Under the CMO extensions, the cache block size shall be uniform throughout the s...
+2026-01-23 00:29:56,317 - INFO - 
+2026-01-23 00:29:56,317 - INFO - ============================================================
+2026-01-23 00:29:56,317 - INFO - DEMO: Spec Delta Generation
+2026-01-23 00:29:56,318 - INFO - ============================================================
+2026-01-23 00:29:56,318 - INFO - 
+Delta from Privileged-1.12 to Privileged-1.13:
+2026-01-23 00:29:56,318 - INFO -   Total changes: 3
+2026-01-23 00:29:56,319 - INFO -   Summary: {'added': 1, 'type_changed': 1, 'description_changed': 1}
+2026-01-23 00:29:56,319 - INFO - 
+  Changes:
+2026-01-23 00:29:56,319 - INFO -     - cache_block_size_uniform: added
+2026-01-23 00:29:56,319 - INFO -       Details: {'description': 'Under CMO extensions, cache block size shall be uniform throughout the system.'}
+2026-01-23 00:29:56,320 - INFO -     - cache_block_size: type_changed
+2026-01-23 00:29:56,320 - INFO -       Details: {'from_type': 'unknown', 'to_type': 'integer'}
+2026-01-23 00:29:56,320 - INFO -     - cache_block_size: description_changed
+2026-01-23 00:29:56,320 - INFO -       Details: {'similarity': 0.75}
+2026-01-23 00:29:56,320 - INFO - 
+  Compliance Impact:
+2026-01-23 00:29:56,320 - INFO -     Has breaking changes: False
+2026-01-23 00:29:56,321 - INFO -     Added freedoms: 1
+2026-01-23 00:29:56,321 - INFO -     Removed freedoms: 0
+2026-01-23 00:29:56,321 - INFO - 
+  Delta YAML output:
+2026-01-23 00:29:56,323 - INFO - spec_delta:
+  version_from: Privileged-1.12
+  version_to: Privileged-1.13
+  summary:
+    added: 1
+    type_changed: 1
+    description_changed: 1
+  total_changes: 3
+  changes:
+  - parameter: cache_block_size_uniform
+    change_type: added
+    spec_section: 19.4.2
+    old_value: null
+    new_value:
+      name: cache_block_size_uniform
+      spec_section: 19.4.2
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+      type: boolean
+      default: true
+      confidence: 0.95
+      constraints: {}
+      cue_words:
+      - shall
+    details:
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+  - parameter: cache_block_size
+    change_type: type_changed
+    spec_section: 19.3.1
+    old_value: unknown
+    new_value: integer
+    details:
+      from_type: unknown
+      to_type: integer
+  - parameter: cache_block_size
+    change_type: description_changed
+    spec_section: 19.3.1
+    old_value: Size of a cache block is implementation-specific.
+    new_value: Size of a cache block is implementation-specific, but shall be uniform
+      under CMO.
+    details:
+      similarity: 0.75
+
+2026-01-23 00:29:56,323 - INFO - ============================================================
+2026-01-23 00:29:56,324 - INFO - DEMO: Compliance Checking
+2026-01-23 00:29:56,324 - INFO - ============================================================
+2026-01-23 00:29:56,324 - INFO - 
+--- Checking compliant core ---
+2026-01-23 00:29:56,325 - INFO -   Overall compliant: True
+2026-01-23 00:29:56,325 - INFO -   Parameters checked: 2
+2026-01-23 00:29:56,325 - INFO - 
+--- Checking non-compliant core ---
+2026-01-23 00:29:56,326 - INFO -   Overall compliant: False
+2026-01-23 00:29:56,327 - INFO -   Violations: 2
+2026-01-23 00:29:56,327 - INFO -     cache_block_size:
+2026-01-23 00:29:56,327 - INFO -       - Value 8 is below minimum 16
+2026-01-23 00:29:56,328 - INFO -     csr_encoding_bits:
+2026-01-23 00:29:56,328 - INFO -       - Value 16 exceeds maximum 12
+2026-01-23 00:29:56,328 - INFO -       - Value 16 not in allowed values: [12]
+2026-01-23 00:29:56,328 - INFO - 
+2026-01-23 00:29:56,328 - INFO - ============================================================
+2026-01-23 00:29:56,328 - INFO - Full Usage Example (requires OPENAI_API_KEY)
+2026-01-23 00:29:56,328 - INFO - ============================================================
+2026-01-23 00:29:56,329 - INFO - 
+    # Initialize LLM config
+    llm = LLMConfig(
+        name="gpt-4",
+        provider="openai",
+        version="latest",
+        context_length=8192
+    )
+    
+    # Create extractor
+    extractor = RISCVExtractor(llm)
+    
+    # Run full analysis
+    results = extractor.run_full_analysis()
+    
+    # Export results
+    extractor.export_results("output/parameters.yaml", format="yaml")
+    
+    # Check compliance
+    core_params = {
+        'cache_block_size': 64,
+        'cache_block_size_uniform': True
+    }
+    compliance = extractor.check_compliance(core_params)
+        print(compliance)
+    
+2026-01-23 00:30:32,260 - INFO - 
+============================================================
+2026-01-23 00:30:32,261 - INFO - RISC-V LLM Parameter Extractor
+2026-01-23 00:30:32,261 - INFO - With Cross-Section Resolution & Spec Delta Generation
+2026-01-23 00:30:32,261 - INFO - ============================================================
+
+2026-01-23 00:30:32,261 - INFO - ============================================================
+2026-01-23 00:30:32,262 - INFO - DEMO: Cross-Section Reference Resolution
+2026-01-23 00:30:32,262 - INFO - ============================================================
+2026-01-23 00:30:32,265 - INFO - 
+Indexed 3 sections:
+2026-01-23 00:30:32,266 - INFO -   - Section 19.3.1
+2026-01-23 00:30:32,266 - INFO -   - Section 2.1
+2026-01-23 00:30:32,266 - INFO -   - Section 19.4.2
+2026-01-23 00:30:32,267 - INFO -     References: 19.3.1
+2026-01-23 00:30:32,267 - INFO - 
+--- Resolving references from Section 19.4.2 ---
+2026-01-23 00:30:32,267 - INFO -   Found: Section 19.3.1
+2026-01-23 00:30:32,267 - INFO -   Text preview: Caches organize copies of data into cache blocks, each of which represents a contiguous, naturally a...
+2026-01-23 00:30:32,269 - INFO - 
+  Constraints extracted from 19.4.2:
+2026-01-23 00:30:32,269 - INFO -     - [mandatory] Under the CMO extensions, the cache block size shall be uniform throughout the s...
+2026-01-23 00:30:32,269 - INFO - 
+2026-01-23 00:30:32,269 - INFO - ============================================================
+2026-01-23 00:30:32,269 - INFO - DEMO: Spec Delta Generation
+2026-01-23 00:30:32,270 - INFO - ============================================================
+2026-01-23 00:30:32,270 - INFO - 
+Delta from Privileged-1.12 to Privileged-1.13:
+2026-01-23 00:30:32,270 - INFO -   Total changes: 3
+2026-01-23 00:30:32,270 - INFO -   Summary: {'added': 1, 'type_changed': 1, 'description_changed': 1}
+2026-01-23 00:30:32,270 - INFO - 
+  Changes:
+2026-01-23 00:30:32,271 - INFO -     - cache_block_size_uniform: added
+2026-01-23 00:30:32,271 - INFO -       Details: {'description': 'Under CMO extensions, cache block size shall be uniform throughout the system.'}
+2026-01-23 00:30:32,271 - INFO -     - cache_block_size: type_changed
+2026-01-23 00:30:32,271 - INFO -       Details: {'from_type': 'unknown', 'to_type': 'integer'}
+2026-01-23 00:30:32,271 - INFO -     - cache_block_size: description_changed
+2026-01-23 00:30:32,271 - INFO -       Details: {'similarity': 0.75}
+2026-01-23 00:30:32,272 - INFO - 
+  Compliance Impact:
+2026-01-23 00:30:32,272 - INFO -     Has breaking changes: False
+2026-01-23 00:30:32,272 - INFO -     Added freedoms: 1
+2026-01-23 00:30:32,272 - INFO -     Removed freedoms: 0
+2026-01-23 00:30:32,272 - INFO - 
+  Delta YAML output:
+2026-01-23 00:30:32,275 - INFO - spec_delta:
+  version_from: Privileged-1.12
+  version_to: Privileged-1.13
+  summary:
+    added: 1
+    type_changed: 1
+    description_changed: 1
+  total_changes: 3
+  changes:
+  - parameter: cache_block_size_uniform
+    change_type: added
+    spec_section: 19.4.2
+    old_value: null
+    new_value:
+      name: cache_block_size_uniform
+      spec_section: 19.4.2
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+      type: boolean
+      default: true
+      confidence: 0.95
+      constraints: {}
+      cue_words:
+      - shall
+    details:
+      description: Under CMO extensions, cache block size shall be uniform throughout
+        the system.
+  - parameter: cache_block_size
+    change_type: type_changed
+    spec_section: 19.3.1
+    old_value: unknown
+    new_value: integer
+    details:
+      from_type: unknown
+      to_type: integer
+  - parameter: cache_block_size
+    change_type: description_changed
+    spec_section: 19.3.1
+    old_value: Size of a cache block is implementation-specific.
+    new_value: Size of a cache block is implementation-specific, but shall be uniform
+      under CMO.
+    details:
+      similarity: 0.75
+
+2026-01-23 00:30:32,275 - INFO - ============================================================
+2026-01-23 00:30:32,275 - INFO - DEMO: Compliance Checking
+2026-01-23 00:30:32,275 - INFO - ============================================================
+2026-01-23 00:30:32,276 - INFO - 
+--- Checking compliant core ---
+2026-01-23 00:30:32,276 - INFO -   Overall compliant: True
+2026-01-23 00:30:32,276 - INFO -   Parameters checked: 2
+2026-01-23 00:30:32,276 - INFO - 
+--- Checking non-compliant core ---
+2026-01-23 00:30:32,277 - INFO -   Overall compliant: False
+2026-01-23 00:30:32,277 - INFO -   Violations: 2
+2026-01-23 00:30:32,277 - INFO -     cache_block_size:
+2026-01-23 00:30:32,277 - INFO -       - Value 8 is below minimum 16
+2026-01-23 00:30:32,278 - INFO -     csr_encoding_bits:
+2026-01-23 00:30:32,278 - INFO -       - Value 16 exceeds maximum 12
+2026-01-23 00:30:32,278 - INFO -       - Value 16 not in allowed values: [12]
+2026-01-23 00:30:32,278 - INFO - 
+2026-01-23 00:30:32,279 - INFO - ============================================================
+2026-01-23 00:30:32,279 - INFO - Full Usage Example (requires OPENAI_API_KEY)
+2026-01-23 00:30:32,279 - INFO - ============================================================
+2026-01-23 00:30:32,279 - INFO - 
+    # Initialize LLM config
+    llm = LLMConfig(
+        name="gpt-4",
+        provider="openai",
+        version="latest",
+        context_length=8192
+    )
+    
+    # Create extractor
+    extractor = RISCVExtractor(llm)
+    
+    # Run full analysis
+    results = extractor.run_full_analysis()
+    
+    # Export results
+    extractor.export_results("output/parameters.yaml", format="yaml")
+    
+    # Check compliance
+    core_params = {
+        'cache_block_size': 64,
+        'cache_block_size_uniform': True
+    }
+    compliance = extractor.check_compliance(core_params)
+        print(compliance)
+    
+2026-01-23 00:31:21,785 - INFO - 
+============================================================
+2026-01-23 00:31:21,786 - INFO - RISC-V LLM Parameter Extractor
+2026-01-23 00:31:21,786 - INFO - With Cross-Section Resolution & Spec Delta Generation
+2026-01-23 00:31:21,787 - INFO - ============================================================
+
+2026-01-23 00:31:21,787 - INFO - ============================================================
+2026-01-23 00:31:21,787 - INFO - Full Usage Example (requires OPENAI_API_KEY)
+2026-01-23 00:31:21,787 - INFO - ============================================================
+2026-01-23 00:42:40,115 - INFO - 
+================================================================================
+2026-01-23 00:42:40,116 - INFO - RISC-V Parameter Extraction - Multi-Model Runner
+2026-01-23 00:42:40,116 - INFO - ================================================================================
+
+2026-01-23 00:42:40,118 - INFO - Found 6 models to process:
+
+2026-01-23 00:42:40,118 - INFO -   • OPENAI: gpt-3.5-turbo (4096 tokens)
+2026-01-23 00:42:40,118 - INFO -   • OPENAI: gpt-4o (128000 tokens)
+2026-01-23 00:42:40,118 - INFO -   • OPENAI: gpt-4-turbo (128000 tokens)
+2026-01-23 00:42:40,118 - INFO -   • GEMINI: gemini-flash-lite-latest (1048576 tokens)
+2026-01-23 00:42:40,118 - INFO -   • GEMINI: gemini-1.5-flash (1000000 tokens)
+2026-01-23 00:42:40,118 - INFO -   • GEMINI: gemini-1.5-pro (2000000 tokens)
+2026-01-23 00:42:40,119 - INFO - 
+--------------------------------------------------------------------------------
+
+2026-01-23 00:42:40,119 - INFO - ================================================================================
+2026-01-23 00:42:40,119 - INFO - Running extraction for OPENAI: gpt-3.5-turbo
+2026-01-23 00:42:40,119 - INFO - ================================================================================
+2026-01-23 00:42:45,500 - INFO - ✓ Loaded specification
+2026-01-23 00:42:45,501 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 00:42:52,945 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:01,798 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:04,385 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:04,389 - INFO - ✓ Extracted 0 parameters
+2026-01-23 00:43:11,535 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:17,617 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:21,294 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:21,317 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-3.5-turbo/extraction_results.yaml
+2026-01-23 00:43:21,317 - INFO - → Generating spec delta...
+2026-01-23 00:43:30,797 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:34,785 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:37,183 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:39,040 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 00:43:39,045 - INFO - ✓ No breaking changes
+2026-01-23 00:43:39,046 - INFO -   - Added freedoms: 0
+2026-01-23 00:43:39,046 - INFO -   - Removed freedoms: 0
+2026-01-23 00:43:39,047 - INFO - ✓ OPENAI: gpt-3.5-turbo - COMPLETED
+2026-01-23 01:08:32,741 - INFO - 
+================================================================================
+2026-01-23 01:08:32,742 - INFO - RISC-V Parameter Extraction - Multi-Model Runner
+2026-01-23 01:08:32,743 - INFO - ================================================================================
+
+2026-01-23 01:08:32,770 - INFO - Found 6 models to process:
+
+2026-01-23 01:08:32,770 - INFO -   • OPENAI: gpt-3.5-turbo (4096 tokens)
+2026-01-23 01:08:32,770 - INFO -   • OPENAI: gpt-4o (128000 tokens)
+2026-01-23 01:08:32,770 - INFO -   • OPENAI: gpt-4-turbo (128000 tokens)
+2026-01-23 01:08:32,771 - INFO -   • GEMINI: gemini-flash-lite-latest (1048576 tokens)
+2026-01-23 01:08:32,771 - INFO -   • GEMINI: gemini-1.5-flash (1000000 tokens)
+2026-01-23 01:08:32,771 - INFO -   • GEMINI: gemini-1.5-pro (2000000 tokens)
+2026-01-23 01:08:32,771 - INFO - 
+--------------------------------------------------------------------------------
+
+2026-01-23 01:08:32,771 - INFO - ================================================================================
+2026-01-23 01:08:32,772 - INFO - Running extraction for OPENAI: gpt-3.5-turbo
+2026-01-23 01:08:32,772 - INFO - ================================================================================
+2026-01-23 01:08:51,376 - INFO - ✓ Loaded specification
+2026-01-23 01:08:51,376 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:09:02,741 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:07,701 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:11,900 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:11,903 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:09:18,282 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:24,889 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:27,126 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:27,149 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-3.5-turbo/extraction_results.yaml
+2026-01-23 01:09:27,150 - INFO - → Generating spec delta...
+2026-01-23 01:09:32,000 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:35,182 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:38,819 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:43,340 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:43,346 - INFO - ✓ No breaking changes
+2026-01-23 01:09:43,346 - INFO -   - Added freedoms: 0
+2026-01-23 01:09:43,347 - INFO -   - Removed freedoms: 0
+2026-01-23 01:09:43,347 - INFO - ✓ OPENAI: gpt-3.5-turbo - COMPLETED
+2026-01-23 01:09:43,347 - INFO - ================================================================================
+2026-01-23 01:09:43,348 - INFO - Running extraction for OPENAI: gpt-4o
+2026-01-23 01:09:43,348 - INFO - ================================================================================
+2026-01-23 01:09:43,432 - INFO - ✓ Loaded specification
+2026-01-23 01:09:43,432 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:09:49,289 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:09:59,340 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:10:11,894 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:10:11,898 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:10:23,491 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:10:32,090 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:10:39,522 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:10:39,539 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4o/extraction_results.yaml
+2026-01-23 01:10:39,540 - INFO - → Generating spec delta...
+2026-01-23 01:10:49,044 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:10:56,131 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:11:01,903 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:11:09,826 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:11:09,833 - INFO - ✓ No breaking changes
+2026-01-23 01:11:09,834 - INFO -   - Added freedoms: 0
+2026-01-23 01:11:09,834 - INFO -   - Removed freedoms: 0
+2026-01-23 01:11:09,834 - INFO - ✓ OPENAI: gpt-4o - COMPLETED
+2026-01-23 01:11:09,835 - INFO - ================================================================================
+2026-01-23 01:11:09,835 - INFO - Running extraction for OPENAI: gpt-4-turbo
+2026-01-23 01:11:09,835 - INFO - ================================================================================
+2026-01-23 01:11:09,933 - INFO - ✓ Loaded specification
+2026-01-23 01:11:09,933 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:11:27,749 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:12:01,089 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:12:08,537 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:12:08,543 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:12:24,501 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:12:35,609 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:12:45,183 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:12:45,199 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4-turbo/extraction_results.yaml
+2026-01-23 01:12:45,200 - INFO - → Generating spec delta...
+2026-01-23 01:13:02,644 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:13:30,925 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:13:40,512 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:14:00,285 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:14:00,293 - INFO - ✓ No breaking changes
+2026-01-23 01:14:00,293 - INFO -   - Added freedoms: 0
+2026-01-23 01:14:00,294 - INFO -   - Removed freedoms: 0
+2026-01-23 01:14:00,295 - INFO - ✓ OPENAI: gpt-4-turbo - COMPLETED
+2026-01-23 01:14:00,295 - INFO - ================================================================================
+2026-01-23 01:14:00,296 - INFO - Running extraction for GEMINI: gemini-flash-lite-latest
+2026-01-23 01:14:00,296 - INFO - ================================================================================
+2026-01-23 01:14:14,662 - INFO - ✓ Loaded specification
+2026-01-23 01:14:14,663 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:14:26,789 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:14:34,381 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/gemini/models_gemini-flash-lite-latest/extraction_results.yaml
+2026-01-23 01:14:34,381 - INFO - → Generating spec delta...
+2026-01-23 01:14:49,649 - INFO - ✓ No breaking changes
+2026-01-23 01:14:49,649 - INFO -   - Added freedoms: 0
+2026-01-23 01:14:49,650 - INFO -   - Removed freedoms: 0
+2026-01-23 01:14:49,650 - INFO - ✓ GEMINI: gemini-flash-lite-latest - COMPLETED
+2026-01-23 01:14:49,650 - INFO - ================================================================================
+2026-01-23 01:14:49,651 - INFO - Running extraction for GEMINI: gemini-1.5-flash
+2026-01-23 01:14:49,651 - INFO - ================================================================================
+2026-01-23 01:14:49,669 - INFO - ✓ Loaded specification
+2026-01-23 01:14:49,669 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:14:50,155 - ERROR - ✗ GEMINI: gemini-1.5-flash - FAILED
+2026-01-23 01:14:50,155 - ERROR -   Error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-01-23 01:14:50,156 - INFO - ================================================================================
+2026-01-23 01:14:50,157 - INFO - Running extraction for GEMINI: gemini-1.5-pro
+2026-01-23 01:14:50,157 - INFO - ================================================================================
+2026-01-23 01:14:50,180 - INFO - ✓ Loaded specification
+2026-01-23 01:14:50,181 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:14:50,678 - ERROR - ✗ GEMINI: gemini-1.5-pro - FAILED
+2026-01-23 01:14:50,679 - ERROR -   Error: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-01-23 01:14:50,679 - INFO - ================================================================================
+2026-01-23 01:14:50,680 - INFO - SUMMARY
+2026-01-23 01:14:50,680 - INFO - ================================================================================
+2026-01-23 01:14:50,680 - INFO - ✓ Successful: 4/6
+2026-01-23 01:14:50,681 - INFO - ✗ Failed: 2/6
+2026-01-23 01:14:50,681 - INFO - 
+Failed models:
+2026-01-23 01:14:50,682 - INFO -   - gemini:models/gemini-1.5-flash
+2026-01-23 01:14:50,682 - INFO -   - gemini:models/gemini-1.5-pro
+2026-01-23 01:14:50,682 - INFO - 
+================================================================================
+2026-01-23 01:32:01,996 - INFO - 
+================================================================================
+2026-01-23 01:32:01,997 - INFO - RISC-V Parameter Extraction - Multi-Model Runner
+2026-01-23 01:32:01,997 - INFO - ================================================================================
+
+2026-01-23 01:32:01,999 - INFO - Found 5 models to process:
+
+2026-01-23 01:32:02,000 - INFO -   • OPENAI: gpt-3.5-turbo (4096 tokens)
+2026-01-23 01:32:02,000 - INFO -   • OPENAI: gpt-4.1-nano (8192 tokens)
+2026-01-23 01:32:02,000 - INFO -   • OPENAI: gpt-4o-mini (128000 tokens)
+2026-01-23 01:32:02,000 - INFO -   • GEMINI: gemini-2.5-flash (1000000 tokens)
+2026-01-23 01:32:02,001 - INFO -   • GEMINI: Gemini 3 Pro Preview (1048576 tokens)
+2026-01-23 01:32:02,001 - INFO - 
+--------------------------------------------------------------------------------
+
+2026-01-23 01:32:02,002 - INFO - ================================================================================
+2026-01-23 01:32:02,002 - INFO - Running extraction for OPENAI: gpt-3.5-turbo
+2026-01-23 01:32:02,002 - INFO - ================================================================================
+2026-01-23 01:32:08,804 - INFO - ✓ Loaded specification
+2026-01-23 01:32:08,805 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:32:16,110 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:19,015 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:19,923 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:19,930 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:32:24,669 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:31,027 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:33,302 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:33,315 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-3.5-turbo/extraction_results.yaml
+2026-01-23 01:32:33,315 - INFO - → Generating spec delta...
+2026-01-23 01:32:35,752 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:39,180 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:41,074 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:43,019 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:32:43,026 - INFO - ✓ No breaking changes
+2026-01-23 01:32:43,026 - INFO -   - Added freedoms: 0
+2026-01-23 01:32:43,027 - INFO -   - Removed freedoms: 0
+2026-01-23 01:32:43,027 - INFO - ✓ OPENAI: gpt-3.5-turbo - COMPLETED
+2026-01-23 01:32:43,027 - INFO - ================================================================================
+2026-01-23 01:32:43,028 - INFO - Running extraction for OPENAI: gpt-4.1-nano
+2026-01-23 01:32:43,028 - INFO - ================================================================================
+2026-01-23 01:32:43,120 - INFO - ✓ Loaded specification
+2026-01-23 01:32:43,120 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:32:53,358 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:01,043 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:03,559 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:03,563 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:33:08,486 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:18,045 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:20,526 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:20,544 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4.1-nano/extraction_results.yaml
+2026-01-23 01:33:20,545 - INFO - → Generating spec delta...
+2026-01-23 01:33:24,849 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:34,836 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:38,605 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:40,886 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:33:40,898 - INFO - ✓ No breaking changes
+2026-01-23 01:33:40,899 - INFO -   - Added freedoms: 0
+2026-01-23 01:33:40,899 - INFO -   - Removed freedoms: 0
+2026-01-23 01:33:40,900 - INFO - ✓ OPENAI: gpt-4.1-nano - COMPLETED
+2026-01-23 01:33:40,900 - INFO - ================================================================================
+2026-01-23 01:33:40,901 - INFO - Running extraction for OPENAI: gpt-4o-mini
+2026-01-23 01:33:40,901 - INFO - ================================================================================
+2026-01-23 01:33:41,007 - INFO - ✓ Loaded specification
+2026-01-23 01:33:41,007 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:33:50,187 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:00,640 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:05,736 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:05,742 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:34:14,249 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:24,920 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:30,125 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:30,147 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4o-mini/extraction_results.yaml
+2026-01-23 01:34:30,147 - INFO - → Generating spec delta...
+2026-01-23 01:34:38,045 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:47,203 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:51,467 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:58,367 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 01:34:58,368 - INFO - ✓ No breaking changes
+2026-01-23 01:34:58,369 - INFO -   - Added freedoms: 0
+2026-01-23 01:34:58,369 - INFO -   - Removed freedoms: 0
+2026-01-23 01:34:58,370 - INFO - ✓ OPENAI: gpt-4o-mini - COMPLETED
+2026-01-23 01:34:58,370 - INFO - ================================================================================
+2026-01-23 01:34:58,370 - INFO - Running extraction for GEMINI: gemini-2.5-flash
+2026-01-23 01:34:58,371 - INFO - ================================================================================
+2026-01-23 01:35:04,397 - INFO - ✓ Loaded specification
+2026-01-23 01:35:04,398 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:36:23,921 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:37:14,898 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/gemini/models_gemini-2.5-flash/extraction_results.yaml
+2026-01-23 01:37:14,899 - INFO - → Generating spec delta...
+2026-01-23 01:38:16,682 - INFO - ✓ No breaking changes
+2026-01-23 01:38:16,682 - INFO -   - Added freedoms: 0
+2026-01-23 01:38:16,683 - INFO -   - Removed freedoms: 0
+2026-01-23 01:38:16,683 - INFO - ✓ GEMINI: gemini-2.5-flash - COMPLETED
+2026-01-23 01:38:16,684 - INFO - ================================================================================
+2026-01-23 01:38:16,684 - INFO - Running extraction for GEMINI: Gemini 3 Pro Preview
+2026-01-23 01:38:16,684 - INFO - ================================================================================
+2026-01-23 01:38:16,709 - INFO - ✓ Loaded specification
+2026-01-23 01:38:16,709 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 01:39:59,474 - INFO - ✓ Extracted 0 parameters
+2026-01-23 01:41:43,563 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/gemini/models_gemini-3-pro-preview/extraction_results.yaml
+2026-01-23 01:41:43,563 - INFO - → Generating spec delta...
+2026-01-23 01:43:49,596 - INFO - ✓ No breaking changes
+2026-01-23 01:43:49,597 - INFO -   - Added freedoms: 0
+2026-01-23 01:43:49,597 - INFO -   - Removed freedoms: 0
+2026-01-23 01:43:49,598 - INFO - ✓ GEMINI: Gemini 3 Pro Preview - COMPLETED
+2026-01-23 01:43:49,599 - INFO - ================================================================================
+2026-01-23 01:43:49,600 - INFO - SUMMARY
+2026-01-23 01:43:49,601 - INFO - ================================================================================
+2026-01-23 01:43:49,601 - INFO - ✓ Successful: 5/5
+2026-01-23 01:43:49,601 - INFO - ✗ Failed: 0/5
+2026-01-23 01:43:49,602 - INFO - 
+================================================================================
+2026-01-23 02:36:12,532 - INFO - 
+================================================================================
+2026-01-23 02:36:12,533 - INFO - RISC-V Parameter Extraction - Multi-Model Runner
+2026-01-23 02:36:12,533 - INFO - ================================================================================
+
+2026-01-23 02:36:12,535 - INFO - Found 5 models to process:
+
+2026-01-23 02:36:12,535 - INFO -   • OPENAI: gpt-3.5-turbo (4096 tokens)
+2026-01-23 02:36:12,535 - INFO -   • OPENAI: gpt-4.1-nano (8192 tokens)
+2026-01-23 02:36:12,536 - INFO -   • OPENAI: gpt-4o-mini (128000 tokens)
+2026-01-23 02:36:12,536 - INFO -   • GEMINI: gemini-2.5-flash (1000000 tokens)
+2026-01-23 02:36:12,536 - INFO -   • GEMINI: Gemini 3 Pro Preview (1048576 tokens)
+2026-01-23 02:36:12,536 - INFO - 
+--------------------------------------------------------------------------------
+
+2026-01-23 02:36:12,536 - INFO - ================================================================================
+2026-01-23 02:36:12,536 - INFO - Running extraction for OPENAI: gpt-3.5-turbo
+2026-01-23 02:36:12,536 - INFO - ================================================================================
+2026-01-23 02:36:18,434 - INFO - ✓ Loaded specification
+2026-01-23 02:36:18,435 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:36:26,161 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:36,511 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:40,444 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:40,448 - INFO - ✓ Extracted 0 parameters
+2026-01-23 02:36:44,198 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:48,144 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:50,871 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:50,888 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-3.5-turbo/extraction_results.yaml
+2026-01-23 02:36:50,889 - INFO - → Generating spec delta...
+2026-01-23 02:36:52,883 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:57,332 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:36:59,819 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:03,106 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:03,109 - INFO - ✓ No breaking changes
+2026-01-23 02:37:03,110 - INFO -   - Added freedoms: 0
+2026-01-23 02:37:03,110 - INFO -   - Removed freedoms: 0
+2026-01-23 02:37:03,110 - INFO - ✓ OPENAI: gpt-3.5-turbo - COMPLETED
+2026-01-23 02:37:03,111 - INFO - ================================================================================
+2026-01-23 02:37:03,111 - INFO - Running extraction for OPENAI: gpt-4.1-nano
+2026-01-23 02:37:03,111 - INFO - ================================================================================
+2026-01-23 02:37:03,212 - INFO - ✓ Loaded specification
+2026-01-23 02:37:03,212 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:37:16,273 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:28,194 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:31,871 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:31,879 - INFO - ✓ Extracted 0 parameters
+2026-01-23 02:37:39,187 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:46,098 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:48,454 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:37:48,466 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4.1-nano/extraction_results.yaml
+2026-01-23 02:37:48,467 - INFO - → Generating spec delta...
+2026-01-23 02:37:55,840 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:05,044 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:09,817 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:16,180 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:16,181 - INFO - ✓ No breaking changes
+2026-01-23 02:38:16,182 - INFO -   - Added freedoms: 0
+2026-01-23 02:38:16,182 - INFO -   - Removed freedoms: 0
+2026-01-23 02:38:16,182 - INFO - ✓ OPENAI: gpt-4.1-nano - COMPLETED
+2026-01-23 02:38:16,183 - INFO - ================================================================================
+2026-01-23 02:38:16,183 - INFO - Running extraction for OPENAI: gpt-4o-mini
+2026-01-23 02:38:16,184 - INFO - ================================================================================
+2026-01-23 02:38:16,268 - INFO - ✓ Loaded specification
+2026-01-23 02:38:16,268 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:38:24,311 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:37,402 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:43,043 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:38:43,057 - INFO - ✓ Extracted 0 parameters
+2026-01-23 02:38:51,813 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:01,852 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:06,608 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:06,618 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4o-mini/extraction_results.yaml
+2026-01-23 02:39:06,619 - INFO - → Generating spec delta...
+2026-01-23 02:39:14,926 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:24,918 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:31,294 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:36,592 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:39:36,600 - INFO - ✓ No breaking changes
+2026-01-23 02:39:36,601 - INFO -   - Added freedoms: 0
+2026-01-23 02:39:36,601 - INFO -   - Removed freedoms: 0
+2026-01-23 02:39:36,601 - INFO - ✓ OPENAI: gpt-4o-mini - COMPLETED
+2026-01-23 02:39:36,602 - INFO - ================================================================================
+2026-01-23 02:39:36,602 - INFO - Running extraction for GEMINI: gemini-2.5-flash
+2026-01-23 02:39:36,602 - INFO - ================================================================================
+2026-01-23 02:39:41,000 - INFO - ✓ Loaded specification
+2026-01-23 02:39:41,001 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:40:50,119 - ERROR - ✗ GEMINI: gemini-2.5-flash - FAILED
+2026-01-23 02:40:50,122 - ERROR -   Error: unsupported operand type(s) for +: 'NoneType' and 'str'
+2026-01-23 02:40:50,123 - INFO - ================================================================================
+2026-01-23 02:40:50,123 - INFO - Running extraction for GEMINI: Gemini 3 Pro Preview
+2026-01-23 02:40:50,124 - INFO - ================================================================================
+2026-01-23 02:40:50,148 - INFO - ✓ Loaded specification
+2026-01-23 02:40:50,148 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:41:21,645 - INFO - 
+================================================================================
+2026-01-23 02:41:21,645 - INFO - RISC-V Parameter Extraction - Multi-Model Runner
+2026-01-23 02:41:21,645 - INFO - ================================================================================
+
+2026-01-23 02:41:21,648 - INFO - Found 5 models to process:
+
+2026-01-23 02:41:21,648 - INFO -   • OPENAI: gpt-3.5-turbo (4096 tokens)
+2026-01-23 02:41:21,649 - INFO -   • OPENAI: gpt-4.1-nano (8192 tokens)
+2026-01-23 02:41:21,649 - INFO -   • OPENAI: gpt-4o-mini (128000 tokens)
+2026-01-23 02:41:21,649 - INFO -   • GEMINI: gemini-2.5-flash (1000000 tokens)
+2026-01-23 02:41:21,649 - INFO -   • GEMINI: Gemini 3 Pro Preview (1048576 tokens)
+2026-01-23 02:41:21,650 - INFO - 
+--------------------------------------------------------------------------------
+
+2026-01-23 02:41:21,650 - INFO - ================================================================================
+2026-01-23 02:41:21,650 - INFO - Running extraction for OPENAI: gpt-3.5-turbo
+2026-01-23 02:41:21,650 - INFO - ================================================================================
+2026-01-23 02:41:27,600 - INFO - ✓ Loaded specification
+2026-01-23 02:41:27,600 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:41:36,405 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:41:40,383 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:41:43,672 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:41:43,682 - ERROR - ✗ OPENAI: gpt-3.5-turbo - FAILED
+2026-01-23 02:41:43,682 - ERROR -   Error: unsupported operand type(s) for +: 'NoneType' and 'str'
+2026-01-23 02:41:43,682 - INFO - ================================================================================
+2026-01-23 02:41:43,683 - INFO - Running extraction for OPENAI: gpt-4.1-nano
+2026-01-23 02:41:43,683 - INFO - ================================================================================
+2026-01-23 02:41:43,797 - INFO - ✓ Loaded specification
+2026-01-23 02:41:43,798 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:41:49,301 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:41:57,920 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:00,163 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:00,170 - INFO - ✓ Extracted 10 parameters
+2026-01-23 02:42:00,190 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4.1-nano/extraction_results.yaml
+2026-01-23 02:42:00,191 - INFO - → Generating spec delta...
+2026-01-23 02:42:04,855 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:15,864 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:18,265 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:24,145 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:24,160 - WARNING - ⚠ Breaking changes detected: 2 changes
+2026-01-23 02:42:24,160 - INFO -   - Added freedoms: 3
+2026-01-23 02:42:24,161 - INFO -   - Removed freedoms: 2
+2026-01-23 02:42:24,161 - INFO - ✓ OPENAI: gpt-4.1-nano - COMPLETED
+2026-01-23 02:42:24,162 - INFO - ================================================================================
+2026-01-23 02:42:24,162 - INFO - Running extraction for OPENAI: gpt-4o-mini
+2026-01-23 02:42:24,163 - INFO - ================================================================================
+2026-01-23 02:42:24,257 - INFO - ✓ Loaded specification
+2026-01-23 02:42:24,257 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:42:31,689 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:43,209 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:49,140 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:42:49,150 - INFO - ✓ Extracted 7 parameters
+2026-01-23 02:42:49,185 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/openai/gpt-4o-mini/extraction_results.yaml
+2026-01-23 02:42:49,186 - INFO - → Generating spec delta...
+2026-01-23 02:42:59,750 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:43:07,299 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:43:14,916 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:43:24,383 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-01-23 02:43:24,389 - INFO - ✓ No breaking changes
+2026-01-23 02:43:24,390 - INFO -   - Added freedoms: 0
+2026-01-23 02:43:24,390 - INFO -   - Removed freedoms: 0
+2026-01-23 02:43:24,390 - INFO - ✓ OPENAI: gpt-4o-mini - COMPLETED
+2026-01-23 02:43:24,391 - INFO - ================================================================================
+2026-01-23 02:43:24,391 - INFO - Running extraction for GEMINI: gemini-2.5-flash
+2026-01-23 02:43:24,391 - INFO - ================================================================================
+2026-01-23 02:43:28,791 - INFO - ✓ Loaded specification
+2026-01-23 02:43:28,792 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:44:34,100 - ERROR - ✗ GEMINI: gemini-2.5-flash - FAILED
+2026-01-23 02:44:34,101 - ERROR -   Error: unsupported operand type(s) for +: 'NoneType' and 'str'
+2026-01-23 02:44:34,101 - INFO - ================================================================================
+2026-01-23 02:44:34,101 - INFO - Running extraction for GEMINI: Gemini 3 Pro Preview
+2026-01-23 02:44:34,102 - INFO - ================================================================================
+2026-01-23 02:44:34,129 - INFO - ✓ Loaded specification
+2026-01-23 02:44:34,132 - INFO - → Extracting parameters with cross-section resolution...
+2026-01-23 02:46:39,705 - INFO - ✓ Extracted 12 parameters
+2026-01-23 02:46:39,728 - INFO - ✓ Results exported to /mnt/d/2026/RISC-V-LLM-Extractor/results/gemini/models_gemini-3-pro-preview/extraction_results.yaml
+2026-01-23 02:46:39,728 - INFO - → Generating spec delta...
+2026-01-23 02:49:29,034 - INFO - ✓ No breaking changes
+2026-01-23 02:49:29,035 - INFO -   - Added freedoms: 13
+2026-01-23 02:49:29,035 - INFO -   - Removed freedoms: 0
+2026-01-23 02:49:29,036 - INFO - ✓ GEMINI: Gemini 3 Pro Preview - COMPLETED
+2026-01-23 02:49:29,036 - INFO - ================================================================================
+2026-01-23 02:49:29,036 - INFO - SUMMARY
+2026-01-23 02:49:29,036 - INFO - ================================================================================
+2026-01-23 02:49:29,036 - INFO - ✓ Successful: 3/5
+2026-01-23 02:49:29,037 - INFO - ✗ Failed: 2/5
+2026-01-23 02:49:29,037 - INFO - 
+Failed models:
+2026-01-23 02:49:29,037 - INFO -   - openai:gpt-3.5-turbo
+2026-01-23 02:49:29,037 - INFO -   - gemini:models/gemini-2.5-flash
+2026-01-23 02:49:29,038 - INFO - 
+================================================================================

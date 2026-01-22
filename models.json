@@ -1,0 +1,67 @@
+{
+    "last_updated": "2026-01-22T23:57:10.412817",
+    "selected_model": {
+        "provider": "openai",
+        "model_id": "gpt-4.1-nano",
+        "model_name": "gpt-4.1-nano",
+        "context_length": 8192
+    },
+    "providers": {
+        "openai": {
+            "name": "OpenAI",
+            "available": true,
+            "models": [
+                {
+                    "id": "gpt-4.1-nano",
+                    "name": "gpt-4.1-nano",
+                    "provider": "openai",
+                    "context_length": 8192,
+                    "description": "OpenAI gpt-4.1-nano",
+                    "supports_chat": true,
+                    "supports_completion": false,
+                    "input_token_limit": null,
+                    "output_token_limit": null
+                },
+                {
+                    "id": "gpt-4o-mini",
+                    "name": "gpt-4o-mini",
+                    "provider": "openai",
+                    "context_length": 128000,
+                    "description": "OpenAI gpt-4o-mini",
+                    "supports_chat": true,
+                    "supports_completion": false,
+                    "input_token_limit": null,
+                    "output_token_limit": null
+                }
+            ]
+        },
+        "gemini": {
+            "name": "Google Gemini",
+            "available": true,
+            "models": [
+                {
+                    "id": "models/gemini-2.5-flash",
+                    "name": "gemini-2.5-flash",
+                    "provider": "gemini",
+                    "context_length": 1000000,
+                    "description": "Gemini 2.5 Flash",
+                    "supports_chat": true,
+                    "supports_completion": false,
+                    "input_token_limit": null,
+                    "output_token_limit": null
+                },
+                {
+                    "id": "models/gemini-3-pro-preview",
+                    "name": "Gemini 3 Pro Preview",
+                    "provider": "gemini",
+                    "context_length": 1048576,
+                    "description": "Gemini 3 Pro Preview",
+                    "supports_chat": true,
+                    "supports_completion": false,
+                    "input_token_limit": 1048576,
+                    "output_token_limit": 65536
+                }
+            ]
+        }
+    }
+}

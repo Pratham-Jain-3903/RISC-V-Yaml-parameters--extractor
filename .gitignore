@@ -1,0 +1,18 @@
+# no keys in source control
+.env
+
+# no need for venv
+venv/*
+__pycache__/*
+*/__pycache__/*
+*.pyc
+*.pyo
+*.pyd
+
+.pytest_cache/
+
+.github/agents/chief planner.agent.md
+
+# logs
+logs/
+
